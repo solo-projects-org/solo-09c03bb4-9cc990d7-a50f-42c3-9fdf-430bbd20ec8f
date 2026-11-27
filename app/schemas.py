@@ -90,10 +90,18 @@ class CrossingOut(BaseModel):
 
 
 class SegmentReport(BaseModel):
-    crossing_count: int = Field(..., description="经过次数(只由压力记录决定)")
-    crossing_times: List[float] = Field(..., description="各次经过时刻(最多列 50 个)")
-    crossing_times_truncated: bool = Field(..., description="经过时刻是否因过多被截断")
-    has_dwell_crossing: bool = Field(..., description="是否含恒压停留经过")
+    crossing_count: int = Field(
+        ..., description="全量经过次数(只由压力记录决定), 可能大于已列出的时刻数"
+    )
+    crossing_times: List[float] = Field(
+        ..., description="最早的经过时刻(按时间升序, 最多列 50 个)"
+    )
+    crossing_times_truncated: bool = Field(
+        ..., description="经过时刻是否因超过 50 个被截断; 截断不影响 crossing_count"
+    )
+    has_dwell_crossing: bool = Field(
+        ..., description="是否含恒压停留经过; 标记覆盖整段停留, 不随时刻截断丢失"
+    )
     crossing: Optional[CrossingOut] = Field(
         None, description="恰好经过一次时的经过明细"
     )

@@ -100,6 +100,33 @@ def test_recheck_422_on_non_increasing_time():
     assert "严格递增" in resp.json()["detail"]
 
 
+def test_recheck_oscillation_truncation_end_to_end():
+    # 下放段 60 个来回折返: 50 dbar 被经过 120 次, 时刻截断到最早 50 个;
+    # 回收段只经过一次, 仍独立给出明细; 该档因下放段多次经过不给温差。
+    body = _valid_body()
+    down_pressure = [
+        {"t": t, "pressure": 0 if t % 2 == 0 else 100}
+        for t in range(121)
+    ]
+    body["downcast"]["pressure"] = down_pressure
+    body["downcast"]["temperature"] = [
+        {"t": t, "temperature": 20.0 - 0.1 * t} for t in range(121)
+    ]
+    body["pressures"] = [50]
+    resp = client.post("/api/v1/ctd/recheck", json=body)
+    assert resp.status_code == 200
+    (res,) = resp.json()["results"]
+    down = res["downcast"]
+    assert res["status"] == "no_delta"
+    assert down["crossing_count"] == 120
+    assert down["crossing_times_truncated"] is True
+    assert len(down["crossing_times"]) == 50
+    assert down["crossing_times"][0] == 0.5
+    assert down["crossing_times"][-1] == 49.5
+    assert down["crossing"] is None  # 多次经过不给单次明细(序列化为 null)
+    assert res["upcast"]["crossing_count"] == 1
+
+
 def test_recheck_422_on_nan_target():
     resp = client.post(
         "/api/v1/ctd/recheck",

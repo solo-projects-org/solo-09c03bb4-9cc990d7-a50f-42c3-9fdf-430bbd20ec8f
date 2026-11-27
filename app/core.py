@@ -1,40 +1,77 @@
 """CTD 下放/回收同压温差核对的核心算法。
 
 业务背景: CTD 探头下放(downcast)与回收(upcast)经过同一压力时的温差是复标依据。
+船上复标时一段反复折返的剖面可能多次扫过上千个待核压力档, 本模块按
+"逐段逐档算全经过次数, 最多列出最早 50 个时刻" 的方式组织扫描。
 
 规则约定:
 - 各段记录使用同一时钟, 时间戳(秒)在段内必须严格递增;
 - 经过时刻按相邻压力点线性插值求得;
 - 采样点恰好等于目标压力时, 同一采样点只算一次经过;
 - 目标压力上的恒压停留(连续多个采样点等于目标压力)每个采样点各算一次,
-  因此恒压停留必然构成"多次经过", 不给温差;
+  因此恒压停留必然构成"多次经过", 不给温差; 恒压标记覆盖整段停留,
+  与时刻列表是否截断无关;
 - 下放与回收各经过该压力恰好一次时, 才在各自经过时刻加上温度滞后秒数,
   用本段温度读数线性取值; 不跨超过上限的采样间隔, 不外推;
-- 经过次数只由压力记录决定, 温度缺失不影响经过次数的统计;
-- 批量核对不为每个压力重扫原始记录(见 find_crossings_batch)。
+- 任一段多次经过时该档不给温差, 另一段仍按自己的经过次数独立报告;
+- 经过次数只由压力记录决定, 温度缺失不影响经过次数的统计。
+
+扫描与存放策略(见 find_crossings_batch):
+- 恒值游程与相邻区间在同一个沿时间方向的循环中处理, 事件天然按经过时刻
+  有序, 保存下来的前 50 个时刻即"最早 50 个", 无需事后排序;
+- 一个相邻压力区间跨过的整批待核档用差分计数统一 +1, 次数照计,
+  与区间跨过多少档无关; 已列满 50 个时刻的档不再逐档插值、不再存放
+  经过事件, 只保留计数与恒压标记;
+- 只有恰好经过一次的档才保留那次经过的采样点明细, 供温度取值与采样依据。
 """
 from __future__ import annotations
 
 import bisect
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import Optional
 
 # 经过方式
 KIND_LINEAR = "linear"  # 相邻压力点线性插值得到的经过
 KIND_EXACT = "exact"    # 采样点恰好等于目标压力(只算一次)
 KIND_DWELL = "dwell"    # 恒压停留中的采样点(每点算一次)
 
-# 响应中最多列出的经过时刻个数, 防止恒压停留样本过多时报文过大
+# 响应中最多列出的经过时刻个数, 防止恒压停留/折返样本过多时报文过大
 MAX_LISTED_CROSSING_TIMES = 50
 
 
 @dataclass(frozen=True)
 class Crossing:
-    """一次经过目标压力的事件。"""
+    """一次经过目标压力的事件; 仅在该档恰好经过一次时保留。"""
 
     time: float
     kind: str
     # 用到的压力记录 ((t, pressure), ...), linear 为 2 条, 其余为 1 条
     points: tuple
+
+
+@dataclass
+class TargetCrossings:
+    """一个待核压力在一段记录上的经过汇总。
+
+    折返剖面下经过次数可能远大于已保存的时刻数: 只固定保存最早的
+    MAX_LISTED_CROSSING_TIMES 个时刻, 总次数由差分计数给出。
+    """
+
+    # 经过总次数(可能大于 len(times))
+    count: int = 0
+    # 最早的若干次经过时刻(至多 50 个, 按经过时间升序)
+    times: list = field(default_factory=list)
+    # 是否存在恒压停留经过; 直接置位, 不随时刻截断丢失, 覆盖整段停留
+    has_dwell: bool = False
+    # 恰好经过一次时的那次经过(多次/未经过时为 None, 不堆积事件明细)
+    first_crossing: Optional[Crossing] = None
+
+    def record(self, time: float, kind: str, points: tuple) -> None:
+        """登记一次经过事件; 已列满时刻的档只调用计数, 不走到这里。"""
+        if self.first_crossing is None:
+            self.first_crossing = Crossing(time, kind, points)
+        if len(self.times) < MAX_LISTED_CROSSING_TIMES:
+            self.times.append(time)
 
 
 @dataclass
@@ -65,60 +102,97 @@ def _check_strictly_increasing(times, name: str) -> None:
 
 
 def find_crossings_batch(times, pressures, targets):
-    """一次扫描为所有待核压力求经过事件, 不为每个压力重扫原始记录。
+    """一趟扫描为所有待核压力统计经过, 不为每个压力重扫原始记录。
 
-    做法:
-    1. 一趟扫描把恒值游程(连续相等采样点)按压力值分组, 只保留待核压力:
-       孤立命中算 1 次经过, 恒压停留每个采样点算 1 次;
-    2. 一趟扫描所有相邻区间, 对已排序的待核压力二分, 找出落入开区间
-       (min(p_i, p_{i+1}), max(p_i, p_{i+1})) 的全部目标并线性插值经过时刻。
+    处理顺序与时间方向一致(恒值游程 + 游程末端到下一采样点的区间),
+    因此登记的经过时刻天然升序:
 
-    返回 {目标压力: [Crossing, ...]}, 每个列表按经过时刻排序。
+    1. 恒值游程: 孤立命中计 1 次(exact), 恒压停留每个采样点各计 1 次
+       (dwell, 置 has_dwell); 次数以差分计数累加, 时刻只在未满 50 个时保存;
+    2. 非恒值相邻区间: 二分定位开区间 (lo, hi) 内的全部待核档, 用差分
+       计数整批 +1——区间跨过多少档都是 O(1) 次计数操作; 仅对仍未满
+       50 个时刻的档做线性插值并保存时刻, 已列满的档次数照计但省去
+       逐档插值与存放;
+    3. 扫描结束做一次差分前缀和, 得到各档总次数; 仅 count == 1 的档
+       保留 first_crossing 明细。
+
+    返回 {目标压力: TargetCrossings}。
     """
     uniq = sorted(set(targets))
-    events = {p: [] for p in uniq}
-    n = len(times)
+    target_index = {p: k for k, p in enumerate(uniq)}
+    m = len(uniq)
+    state = [TargetCrossings() for _ in range(m)]
+    # 差分计数: 前缀和即为各档经过总次数; 区间整批 +1 只动两个端点
+    count_diff = [0] * (m + 1)
 
-    # 1) 精确命中与恒压停留: 恒值游程分组
+    n = len(times)
     i = 0
     while i < n:
+        # 恒值游程 pressures[i..j]
         j = i
         while j + 1 < n and pressures[j + 1] == pressures[i]:
             j += 1
-        value = pressures[i]
-        if value in events:
-            if j == i:
-                # 孤立命中: 同一采样点只算一次
-                events[value].append(
-                    Crossing(times[i], KIND_EXACT, ((times[i], value),))
-                )
-            else:
-                # 恒压停留: 每个采样点各算一次 -> 构成多次经过
-                for k in range(i, j + 1):
-                    events[value].append(
-                        Crossing(times[k], KIND_DWELL, ((times[k], value),))
+        run_value = pressures[i]
+        k = target_index.get(run_value)
+        if k is not None:
+            run_len = j - i + 1
+            # 恒压停留: 每个采样点各计一次; 孤立命中 run_len == 1。
+            # 点更新等价于区间 [k, k+1) 的差分, 不会波及其它待核档。
+            count_diff[k] += run_len
+            count_diff[k + 1] -= run_len
+            if j > i:
+                state[k].has_dwell = True  # 恒压标记覆盖整段, 与截断无关
+            kind = KIND_DWELL if j > i else KIND_EXACT
+            for r in range(i, j + 1):
+                # 已列满时只保留计数, 不再存放时刻
+                if len(state[k].times) < MAX_LISTED_CROSSING_TIMES:
+                    state[k].record(
+                        times[r], kind, ((times[r], run_value),)
                     )
+        # 游程右边界 j 与下一采样点 j+1 构成非恒值区间(恒值部分已在游程处理)
+        if j + 1 < n:
+            _scan_interval(times, pressures, j, uniq, state, count_diff)
         i = j + 1
 
-    # 2) 符号变化区间: 区间只扫一趟, 目标压力二分定位
-    for i in range(n - 1):
-        p0, p1 = pressures[i], pressures[i + 1]
-        lo, hi = (p0, p1) if p0 < p1 else (p1, p0)
-        if lo == hi:
-            continue  # 恒值区间不产生插值经过, 停留已在游程中统计
-        left = bisect.bisect_right(uniq, lo)   # 目标须严格大于 lo
-        right = bisect.bisect_left(uniq, hi)   # 目标须严格小于 hi
-        for k in range(left, right):
-            target = uniq[k]
-            frac = (target - p0) / (p1 - p0)
-            tc = times[i] + frac * (times[i + 1] - times[i])
-            events[target].append(
-                Crossing(tc, KIND_LINEAR, ((times[i], p0), (times[i + 1], p1)))
-            )
+    result = {}
+    running = 0
+    for k, target in enumerate(uniq):
+        running += count_diff[k]
+        st = state[k]
+        st.count = running
+        if running != 1:
+            # 多次经过/未经过: 不保留单次明细, 避免折返剖面的事件堆积
+            st.first_crossing = None
+        result[target] = st
+    return result
 
-    for ev in events.values():
-        ev.sort(key=lambda c: c.time)
-    return events
+
+def _scan_interval(times, pressures, i, uniq, state, count_diff) -> None:
+    """处理相邻区间 pressures[i] -> pressures[i+1] 上的全部待核档。"""
+    p0, p1 = pressures[i], pressures[i + 1]
+    if p0 == p1:
+        return  # 恒值区间不产生插值经过, 停留已在游程中统计
+    lo, hi = (p0, p1) if p0 < p1 else (p1, p0)
+    left = bisect.bisect_right(uniq, lo)   # 目标须严格大于 lo
+    right = bisect.bisect_left(uniq, hi)   # 目标须严格小于 hi
+    if left >= right:
+        return
+    # 整批计数: 区间内每个待核档各经过一次, 与区间跨过多少档无关
+    count_diff[left] += 1
+    count_diff[right] -= 1
+
+    t0, t1 = times[i], times[i + 1]
+    span = t1 - t0
+    dp = p1 - p0
+    for k in range(left, right):
+        st = state[k]
+        if len(st.times) >= MAX_LISTED_CROSSING_TIMES:
+            # 已列满 50 个时刻: 次数已由差分计入, 省去逐档插值和存放
+            continue
+        target = uniq[k]
+        frac = (target - p0) / dp
+        tc = t0 + frac * span
+        st.record(tc, KIND_LINEAR, ((t0, p0), (t1, p1)))
 
 
 def interpolate_temperature(times, temps, query_time, max_gap):
@@ -151,14 +225,16 @@ def interpolate_temperature(times, temps, query_time, max_gap):
     return value, [(times[lo], temps[lo]), (times[hi], temps[hi])], None
 
 
-def _segment_report(events, series: SegmentSeries, temp_lag, max_gap, label):
+def _segment_report(tc: TargetCrossings, series: SegmentSeries,
+                    temp_lag, max_gap, label):
     """生成一个段在一个待核压力上的核对明细与问题列表。"""
-    count = len(events)
+    count = tc.count
     report = {
         "crossing_count": count,
-        "crossing_times": [c.time for c in events[:MAX_LISTED_CROSSING_TIMES]],
+        # 扫描沿时间方向进行, 保存的即最早的至多 50 个时刻
+        "crossing_times": list(tc.times),
         "crossing_times_truncated": count > MAX_LISTED_CROSSING_TIMES,
-        "has_dwell_crossing": any(c.kind == KIND_DWELL for c in events),
+        "has_dwell_crossing": tc.has_dwell,
     }
     problems = []
     if count == 0:
@@ -167,10 +243,11 @@ def _segment_report(events, series: SegmentSeries, temp_lag, max_gap, label):
         else:
             problems.append(f"{label}无压力记录")
     elif count > 1:
-        dwell_note = ", 含恒压停留" if report["has_dwell_crossing"] else ""
+        dwell_note = ", 含恒压停留" if tc.has_dwell else ""
         problems.append(f"{label}多次经过该压力({count} 次{dwell_note})")
     else:
-        crossing = events[0]
+        # 恰好经过一次: 按原规则在经过时刻 + 滞后秒数处取本段温度
+        crossing = tc.first_crossing
         report["crossing"] = {
             "time": crossing.time,
             "kind": crossing.kind,
@@ -216,6 +293,7 @@ def recheck_job(downcast: SegmentSeries, upcast: SegmentSeries,
 
     results = []
     for target in ordered_targets:
+        # 两段各自按自己的经过次数独立报告; 任一段多次经过只影响该段明细
         down_report, down_problems = _segment_report(
             down_events[target], downcast, temp_lag, max_gap, "下放段"
         )

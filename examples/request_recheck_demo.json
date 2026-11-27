@@ -1,0 +1,1261 @@
+{
+  "downcast": {
+    "pressure": [
+      {
+        "t": 0,
+        "pressure": 0
+      },
+      {
+        "t": 1,
+        "pressure": 100
+      },
+      {
+        "t": 2,
+        "pressure": 0
+      },
+      {
+        "t": 3,
+        "pressure": 100
+      },
+      {
+        "t": 4,
+        "pressure": 0
+      },
+      {
+        "t": 5,
+        "pressure": 100
+      },
+      {
+        "t": 6,
+        "pressure": 0
+      },
+      {
+        "t": 7,
+        "pressure": 100
+      },
+      {
+        "t": 8,
+        "pressure": 0
+      },
+      {
+        "t": 9,
+        "pressure": 100
+      },
+      {
+        "t": 10,
+        "pressure": 0
+      },
+      {
+        "t": 11,
+        "pressure": 100
+      },
+      {
+        "t": 12,
+        "pressure": 0
+      },
+      {
+        "t": 13,
+        "pressure": 100
+      },
+      {
+        "t": 14,
+        "pressure": 0
+      },
+      {
+        "t": 15,
+        "pressure": 100
+      },
+      {
+        "t": 16,
+        "pressure": 0
+      },
+      {
+        "t": 17,
+        "pressure": 100
+      },
+      {
+        "t": 18,
+        "pressure": 0
+      },
+      {
+        "t": 19,
+        "pressure": 100
+      },
+      {
+        "t": 20,
+        "pressure": 0
+      },
+      {
+        "t": 21,
+        "pressure": 100
+      },
+      {
+        "t": 22,
+        "pressure": 0
+      },
+      {
+        "t": 23,
+        "pressure": 100
+      },
+      {
+        "t": 24,
+        "pressure": 0
+      },
+      {
+        "t": 25,
+        "pressure": 100
+      },
+      {
+        "t": 26,
+        "pressure": 0
+      },
+      {
+        "t": 27,
+        "pressure": 100
+      },
+      {
+        "t": 28,
+        "pressure": 0
+      },
+      {
+        "t": 29,
+        "pressure": 100
+      },
+      {
+        "t": 30,
+        "pressure": 0
+      },
+      {
+        "t": 31,
+        "pressure": 100
+      },
+      {
+        "t": 32,
+        "pressure": 0
+      },
+      {
+        "t": 33,
+        "pressure": 100
+      },
+      {
+        "t": 34,
+        "pressure": 0
+      },
+      {
+        "t": 35,
+        "pressure": 100
+      },
+      {
+        "t": 36,
+        "pressure": 0
+      },
+      {
+        "t": 37,
+        "pressure": 100
+      },
+      {
+        "t": 38,
+        "pressure": 0
+      },
+      {
+        "t": 39,
+        "pressure": 100
+      },
+      {
+        "t": 40,
+        "pressure": 0
+      },
+      {
+        "t": 41,
+        "pressure": 100
+      },
+      {
+        "t": 42,
+        "pressure": 0
+      },
+      {
+        "t": 43,
+        "pressure": 100
+      },
+      {
+        "t": 44,
+        "pressure": 0
+      },
+      {
+        "t": 45,
+        "pressure": 100
+      },
+      {
+        "t": 46,
+        "pressure": 0
+      },
+      {
+        "t": 47,
+        "pressure": 100
+      },
+      {
+        "t": 48,
+        "pressure": 0
+      },
+      {
+        "t": 49,
+        "pressure": 100
+      },
+      {
+        "t": 50,
+        "pressure": 0
+      },
+      {
+        "t": 51,
+        "pressure": 100
+      },
+      {
+        "t": 52,
+        "pressure": 0
+      },
+      {
+        "t": 53,
+        "pressure": 100
+      },
+      {
+        "t": 54,
+        "pressure": 0
+      },
+      {
+        "t": 55,
+        "pressure": 100
+      },
+      {
+        "t": 56,
+        "pressure": 0
+      },
+      {
+        "t": 57,
+        "pressure": 100
+      },
+      {
+        "t": 58,
+        "pressure": 0
+      },
+      {
+        "t": 59,
+        "pressure": 100
+      },
+      {
+        "t": 60,
+        "pressure": 0
+      },
+      {
+        "t": 61,
+        "pressure": 100
+      },
+      {
+        "t": 62,
+        "pressure": 0
+      },
+      {
+        "t": 63,
+        "pressure": 100
+      },
+      {
+        "t": 64,
+        "pressure": 0
+      },
+      {
+        "t": 65,
+        "pressure": 100
+      },
+      {
+        "t": 66,
+        "pressure": 0
+      },
+      {
+        "t": 67,
+        "pressure": 100
+      },
+      {
+        "t": 68,
+        "pressure": 0
+      },
+      {
+        "t": 69,
+        "pressure": 100
+      },
+      {
+        "t": 70,
+        "pressure": 0
+      },
+      {
+        "t": 71,
+        "pressure": 100
+      },
+      {
+        "t": 72,
+        "pressure": 0
+      },
+      {
+        "t": 73,
+        "pressure": 100
+      },
+      {
+        "t": 74,
+        "pressure": 0
+      },
+      {
+        "t": 75,
+        "pressure": 100
+      },
+      {
+        "t": 76,
+        "pressure": 0
+      },
+      {
+        "t": 77,
+        "pressure": 100
+      },
+      {
+        "t": 78,
+        "pressure": 0
+      },
+      {
+        "t": 79,
+        "pressure": 100
+      },
+      {
+        "t": 80,
+        "pressure": 0
+      },
+      {
+        "t": 81,
+        "pressure": 100
+      },
+      {
+        "t": 82,
+        "pressure": 0
+      },
+      {
+        "t": 83,
+        "pressure": 100
+      },
+      {
+        "t": 84,
+        "pressure": 0
+      },
+      {
+        "t": 85,
+        "pressure": 100
+      },
+      {
+        "t": 86,
+        "pressure": 0
+      },
+      {
+        "t": 87,
+        "pressure": 100
+      },
+      {
+        "t": 88,
+        "pressure": 0
+      },
+      {
+        "t": 89,
+        "pressure": 100
+      },
+      {
+        "t": 90,
+        "pressure": 0
+      },
+      {
+        "t": 91,
+        "pressure": 100
+      },
+      {
+        "t": 92,
+        "pressure": 0
+      },
+      {
+        "t": 93,
+        "pressure": 100
+      },
+      {
+        "t": 94,
+        "pressure": 0
+      },
+      {
+        "t": 95,
+        "pressure": 100
+      },
+      {
+        "t": 96,
+        "pressure": 0
+      },
+      {
+        "t": 97,
+        "pressure": 100
+      },
+      {
+        "t": 98,
+        "pressure": 0
+      },
+      {
+        "t": 99,
+        "pressure": 100
+      },
+      {
+        "t": 100,
+        "pressure": 0
+      },
+      {
+        "t": 101,
+        "pressure": 100
+      },
+      {
+        "t": 102,
+        "pressure": 0
+      },
+      {
+        "t": 103,
+        "pressure": 100
+      },
+      {
+        "t": 104,
+        "pressure": 0
+      },
+      {
+        "t": 105,
+        "pressure": 100
+      },
+      {
+        "t": 106,
+        "pressure": 0
+      },
+      {
+        "t": 107,
+        "pressure": 100
+      },
+      {
+        "t": 108,
+        "pressure": 0
+      },
+      {
+        "t": 109,
+        "pressure": 100
+      },
+      {
+        "t": 110,
+        "pressure": 0
+      },
+      {
+        "t": 111,
+        "pressure": 100
+      },
+      {
+        "t": 112,
+        "pressure": 0
+      },
+      {
+        "t": 113,
+        "pressure": 100
+      },
+      {
+        "t": 114,
+        "pressure": 0
+      },
+      {
+        "t": 115,
+        "pressure": 100
+      },
+      {
+        "t": 116,
+        "pressure": 0
+      },
+      {
+        "t": 117,
+        "pressure": 100
+      },
+      {
+        "t": 118,
+        "pressure": 30
+      },
+      {
+        "t": 119,
+        "pressure": 30
+      },
+      {
+        "t": 120,
+        "pressure": 30
+      },
+      {
+        "t": 121,
+        "pressure": 30
+      },
+      {
+        "t": 122,
+        "pressure": 30
+      },
+      {
+        "t": 123,
+        "pressure": 30
+      },
+      {
+        "t": 124,
+        "pressure": 30
+      },
+      {
+        "t": 125,
+        "pressure": 30
+      },
+      {
+        "t": 126,
+        "pressure": 30
+      },
+      {
+        "t": 127,
+        "pressure": 30
+      },
+      {
+        "t": 128,
+        "pressure": 30
+      },
+      {
+        "t": 129,
+        "pressure": 30
+      },
+      {
+        "t": 130,
+        "pressure": 30
+      },
+      {
+        "t": 131,
+        "pressure": 30
+      },
+      {
+        "t": 132,
+        "pressure": 30
+      },
+      {
+        "t": 133,
+        "pressure": 30
+      },
+      {
+        "t": 134,
+        "pressure": 30
+      },
+      {
+        "t": 135,
+        "pressure": 30
+      },
+      {
+        "t": 136,
+        "pressure": 30
+      },
+      {
+        "t": 137,
+        "pressure": 30
+      },
+      {
+        "t": 138,
+        "pressure": 30
+      },
+      {
+        "t": 139,
+        "pressure": 30
+      },
+      {
+        "t": 140,
+        "pressure": 30
+      },
+      {
+        "t": 141,
+        "pressure": 30
+      },
+      {
+        "t": 142,
+        "pressure": 30
+      },
+      {
+        "t": 143,
+        "pressure": 30
+      },
+      {
+        "t": 144,
+        "pressure": 30
+      },
+      {
+        "t": 145,
+        "pressure": 30
+      },
+      {
+        "t": 146,
+        "pressure": 30
+      },
+      {
+        "t": 147,
+        "pressure": 30
+      },
+      {
+        "t": 148,
+        "pressure": 60
+      },
+      {
+        "t": 149,
+        "pressure": 100
+      }
+    ],
+    "temperature": [
+      {
+        "t": 0,
+        "temperature": 20.0
+      },
+      {
+        "t": 1,
+        "temperature": 19.98
+      },
+      {
+        "t": 2,
+        "temperature": 19.96
+      },
+      {
+        "t": 3,
+        "temperature": 19.94
+      },
+      {
+        "t": 4,
+        "temperature": 19.92
+      },
+      {
+        "t": 5,
+        "temperature": 19.9
+      },
+      {
+        "t": 6,
+        "temperature": 19.88
+      },
+      {
+        "t": 7,
+        "temperature": 19.86
+      },
+      {
+        "t": 8,
+        "temperature": 19.84
+      },
+      {
+        "t": 9,
+        "temperature": 19.82
+      },
+      {
+        "t": 10,
+        "temperature": 19.8
+      },
+      {
+        "t": 11,
+        "temperature": 19.78
+      },
+      {
+        "t": 12,
+        "temperature": 19.76
+      },
+      {
+        "t": 13,
+        "temperature": 19.74
+      },
+      {
+        "t": 14,
+        "temperature": 19.72
+      },
+      {
+        "t": 15,
+        "temperature": 19.7
+      },
+      {
+        "t": 16,
+        "temperature": 19.68
+      },
+      {
+        "t": 17,
+        "temperature": 19.66
+      },
+      {
+        "t": 18,
+        "temperature": 19.64
+      },
+      {
+        "t": 19,
+        "temperature": 19.62
+      },
+      {
+        "t": 20,
+        "temperature": 19.6
+      },
+      {
+        "t": 21,
+        "temperature": 19.58
+      },
+      {
+        "t": 22,
+        "temperature": 19.56
+      },
+      {
+        "t": 23,
+        "temperature": 19.54
+      },
+      {
+        "t": 24,
+        "temperature": 19.52
+      },
+      {
+        "t": 25,
+        "temperature": 19.5
+      },
+      {
+        "t": 26,
+        "temperature": 19.48
+      },
+      {
+        "t": 27,
+        "temperature": 19.46
+      },
+      {
+        "t": 28,
+        "temperature": 19.44
+      },
+      {
+        "t": 29,
+        "temperature": 19.42
+      },
+      {
+        "t": 30,
+        "temperature": 19.4
+      },
+      {
+        "t": 31,
+        "temperature": 19.38
+      },
+      {
+        "t": 32,
+        "temperature": 19.36
+      },
+      {
+        "t": 33,
+        "temperature": 19.34
+      },
+      {
+        "t": 34,
+        "temperature": 19.32
+      },
+      {
+        "t": 35,
+        "temperature": 19.3
+      },
+      {
+        "t": 36,
+        "temperature": 19.28
+      },
+      {
+        "t": 37,
+        "temperature": 19.26
+      },
+      {
+        "t": 38,
+        "temperature": 19.24
+      },
+      {
+        "t": 39,
+        "temperature": 19.22
+      },
+      {
+        "t": 40,
+        "temperature": 19.2
+      },
+      {
+        "t": 41,
+        "temperature": 19.18
+      },
+      {
+        "t": 42,
+        "temperature": 19.16
+      },
+      {
+        "t": 43,
+        "temperature": 19.14
+      },
+      {
+        "t": 44,
+        "temperature": 19.12
+      },
+      {
+        "t": 45,
+        "temperature": 19.1
+      },
+      {
+        "t": 46,
+        "temperature": 19.08
+      },
+      {
+        "t": 47,
+        "temperature": 19.06
+      },
+      {
+        "t": 48,
+        "temperature": 19.04
+      },
+      {
+        "t": 49,
+        "temperature": 19.02
+      },
+      {
+        "t": 50,
+        "temperature": 19.0
+      },
+      {
+        "t": 51,
+        "temperature": 18.98
+      },
+      {
+        "t": 52,
+        "temperature": 18.96
+      },
+      {
+        "t": 53,
+        "temperature": 18.94
+      },
+      {
+        "t": 54,
+        "temperature": 18.92
+      },
+      {
+        "t": 55,
+        "temperature": 18.9
+      },
+      {
+        "t": 56,
+        "temperature": 18.88
+      },
+      {
+        "t": 57,
+        "temperature": 18.86
+      },
+      {
+        "t": 58,
+        "temperature": 18.84
+      },
+      {
+        "t": 59,
+        "temperature": 18.82
+      },
+      {
+        "t": 60,
+        "temperature": 18.8
+      },
+      {
+        "t": 61,
+        "temperature": 18.78
+      },
+      {
+        "t": 62,
+        "temperature": 18.76
+      },
+      {
+        "t": 63,
+        "temperature": 18.74
+      },
+      {
+        "t": 64,
+        "temperature": 18.72
+      },
+      {
+        "t": 65,
+        "temperature": 18.7
+      },
+      {
+        "t": 66,
+        "temperature": 18.68
+      },
+      {
+        "t": 67,
+        "temperature": 18.66
+      },
+      {
+        "t": 68,
+        "temperature": 18.64
+      },
+      {
+        "t": 69,
+        "temperature": 18.62
+      },
+      {
+        "t": 70,
+        "temperature": 18.6
+      },
+      {
+        "t": 71,
+        "temperature": 18.58
+      },
+      {
+        "t": 72,
+        "temperature": 18.56
+      },
+      {
+        "t": 73,
+        "temperature": 18.54
+      },
+      {
+        "t": 74,
+        "temperature": 18.52
+      },
+      {
+        "t": 75,
+        "temperature": 18.5
+      },
+      {
+        "t": 76,
+        "temperature": 18.48
+      },
+      {
+        "t": 77,
+        "temperature": 18.46
+      },
+      {
+        "t": 78,
+        "temperature": 18.44
+      },
+      {
+        "t": 79,
+        "temperature": 18.42
+      },
+      {
+        "t": 80,
+        "temperature": 18.4
+      },
+      {
+        "t": 81,
+        "temperature": 18.38
+      },
+      {
+        "t": 82,
+        "temperature": 18.36
+      },
+      {
+        "t": 83,
+        "temperature": 18.34
+      },
+      {
+        "t": 84,
+        "temperature": 18.32
+      },
+      {
+        "t": 85,
+        "temperature": 18.3
+      },
+      {
+        "t": 86,
+        "temperature": 18.28
+      },
+      {
+        "t": 87,
+        "temperature": 18.26
+      },
+      {
+        "t": 88,
+        "temperature": 18.24
+      },
+      {
+        "t": 89,
+        "temperature": 18.22
+      },
+      {
+        "t": 90,
+        "temperature": 18.2
+      },
+      {
+        "t": 91,
+        "temperature": 18.18
+      },
+      {
+        "t": 92,
+        "temperature": 18.16
+      },
+      {
+        "t": 93,
+        "temperature": 18.14
+      },
+      {
+        "t": 94,
+        "temperature": 18.12
+      },
+      {
+        "t": 95,
+        "temperature": 18.1
+      },
+      {
+        "t": 96,
+        "temperature": 18.08
+      },
+      {
+        "t": 97,
+        "temperature": 18.06
+      },
+      {
+        "t": 98,
+        "temperature": 18.04
+      },
+      {
+        "t": 99,
+        "temperature": 18.02
+      },
+      {
+        "t": 100,
+        "temperature": 18.0
+      },
+      {
+        "t": 101,
+        "temperature": 17.98
+      },
+      {
+        "t": 102,
+        "temperature": 17.96
+      },
+      {
+        "t": 103,
+        "temperature": 17.94
+      },
+      {
+        "t": 104,
+        "temperature": 17.92
+      },
+      {
+        "t": 105,
+        "temperature": 17.9
+      },
+      {
+        "t": 106,
+        "temperature": 17.88
+      },
+      {
+        "t": 107,
+        "temperature": 17.86
+      },
+      {
+        "t": 108,
+        "temperature": 17.84
+      },
+      {
+        "t": 109,
+        "temperature": 17.82
+      },
+      {
+        "t": 110,
+        "temperature": 17.8
+      },
+      {
+        "t": 111,
+        "temperature": 17.78
+      },
+      {
+        "t": 112,
+        "temperature": 17.76
+      },
+      {
+        "t": 113,
+        "temperature": 17.74
+      },
+      {
+        "t": 114,
+        "temperature": 17.72
+      },
+      {
+        "t": 115,
+        "temperature": 17.7
+      },
+      {
+        "t": 116,
+        "temperature": 17.68
+      },
+      {
+        "t": 117,
+        "temperature": 17.66
+      },
+      {
+        "t": 118,
+        "temperature": 17.64
+      },
+      {
+        "t": 119,
+        "temperature": 17.62
+      },
+      {
+        "t": 120,
+        "temperature": 17.6
+      },
+      {
+        "t": 121,
+        "temperature": 17.58
+      },
+      {
+        "t": 122,
+        "temperature": 17.56
+      },
+      {
+        "t": 123,
+        "temperature": 17.54
+      },
+      {
+        "t": 124,
+        "temperature": 17.52
+      },
+      {
+        "t": 125,
+        "temperature": 17.5
+      },
+      {
+        "t": 126,
+        "temperature": 17.48
+      },
+      {
+        "t": 127,
+        "temperature": 17.46
+      },
+      {
+        "t": 128,
+        "temperature": 17.44
+      },
+      {
+        "t": 129,
+        "temperature": 17.42
+      },
+      {
+        "t": 130,
+        "temperature": 17.4
+      },
+      {
+        "t": 131,
+        "temperature": 17.38
+      },
+      {
+        "t": 132,
+        "temperature": 17.36
+      },
+      {
+        "t": 133,
+        "temperature": 17.34
+      },
+      {
+        "t": 134,
+        "temperature": 17.32
+      },
+      {
+        "t": 135,
+        "temperature": 17.3
+      },
+      {
+        "t": 136,
+        "temperature": 17.28
+      },
+      {
+        "t": 137,
+        "temperature": 17.26
+      },
+      {
+        "t": 138,
+        "temperature": 17.24
+      },
+      {
+        "t": 139,
+        "temperature": 17.22
+      },
+      {
+        "t": 140,
+        "temperature": 17.2
+      },
+      {
+        "t": 141,
+        "temperature": 17.18
+      },
+      {
+        "t": 142,
+        "temperature": 17.16
+      },
+      {
+        "t": 143,
+        "temperature": 17.14
+      },
+      {
+        "t": 144,
+        "temperature": 17.12
+      },
+      {
+        "t": 145,
+        "temperature": 17.1
+      },
+      {
+        "t": 146,
+        "temperature": 17.08
+      },
+      {
+        "t": 147,
+        "temperature": 17.06
+      },
+      {
+        "t": 148,
+        "temperature": 17.04
+      },
+      {
+        "t": 149,
+        "temperature": 17.02
+      }
+    ]
+  },
+  "upcast": {
+    "pressure": [
+      {
+        "t": 200,
+        "pressure": 100
+      },
+      {
+        "t": 201,
+        "pressure": 50
+      },
+      {
+        "t": 202,
+        "pressure": 30
+      },
+      {
+        "t": 203,
+        "pressure": 10
+      },
+      {
+        "t": 204,
+        "pressure": 0
+      }
+    ],
+    "temperature": [
+      {
+        "t": 200,
+        "temperature": 8.0
+      },
+      {
+        "t": 201,
+        "temperature": 9.5
+      },
+      {
+        "t": 202,
+        "temperature": 11.0
+      },
+      {
+        "t": 203,
+        "temperature": 12.5
+      },
+      {
+        "t": 204,
+        "temperature": 14.0
+      }
+    ]
+  },
+  "pressures": [
+    30,
+    50,
+    250
+  ],
+  "temp_lag_seconds": 1.0,
+  "max_interp_gap_seconds": 5.0
+}
